@@ -1,15 +1,17 @@
 # 4. Equipment Availability: A New List Is Not New Objects
 
-Maak eerst de oefening uit hoofdstuk 5 van de cursus. De cursus blijft de opdracht; hieronder staat hoe je jouw eigen project koppelt aan de bestaande tests.
+Maak eerst de oefening uit hoofdstuk 5 van de cursus. De cursus blijft de opdracht; hieronder staan de gewone dotnet-opdrachten om je consoleproject te maken en aan de tests te koppelen.
 
-Voer deze opdrachten uit **vanuit deze map** (`Chapter05/Ch05QueryResults`):
+Voer deze opdrachten uit **vanuit de hoofdmap van de oefeningenrepo**:
 
-```powershell
-dotnet new console --name Ch05QueryResults --output Ch05QueryResults --framework net10.0
+```bash
+cd Chapter05/Ch05QueryResults
+dotnet new console --name Ch05QueryResults --output Ch05QueryResults --framework net10.0 --use-program-main
 dotnet sln Ch05QueryResults.sln add Ch05QueryResults/Ch05QueryResults.csproj
+dotnet add Ch05QueryResults.Tests/Ch05QueryResults.Tests.csproj reference Ch05QueryResults/Ch05QueryResults.csproj
 ```
 
-Implementeer de oefening in je nieuwe project, met namespace `Ch05QueryResults` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject.
+Implementeer de oefening in je nieuwe project, met namespace `Ch05QueryResults` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject. Maak het consoleproject eenmalig. Het toevoegen van de projectreferentie mag opnieuw: een bestaande referentie wordt niet dubbel toegevoegd.
 
 ```powershell
 dotnet run --project Ch05QueryResults

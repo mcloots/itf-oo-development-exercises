@@ -27,7 +27,8 @@ public class ExerciseTests
     {
         var booking = new SeatBooking(5);
         booking.Reserve(2);
-        Assert.Throws<BookingOperationException>(() => booking.Reserve(seats));
+        var error = Assert.Throws<ArgumentOutOfRangeException>(() => booking.Reserve(seats));
+        Assert.Equal("seats", error.ParamName);
         Assert.Equal(2, booking.Reserved);
         booking.Reserve(1);
         Assert.Equal(3, booking.Reserved);

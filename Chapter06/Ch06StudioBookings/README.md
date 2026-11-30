@@ -1,15 +1,17 @@
 # 3. Studio Bookings: Inheritance and Association
 
-Maak eerst de oefening uit hoofdstuk 6 van de cursus. De cursus blijft de opdracht; hieronder staat hoe je jouw eigen project koppelt aan de bestaande tests.
+Maak eerst de oefening uit hoofdstuk 6 van de cursus. De cursus blijft de opdracht; hieronder staan de gewone dotnet-opdrachten om je consoleproject te maken en aan de tests te koppelen.
 
-Voer deze opdrachten uit **vanuit deze map** (`Chapter06/Ch06StudioBookings`):
+Voer deze opdrachten uit **vanuit de hoofdmap van de oefeningenrepo**:
 
-```powershell
-dotnet new console --name Ch06StudioBookings --output Ch06StudioBookings --framework net10.0
+```bash
+cd Chapter06/Ch06StudioBookings
+dotnet new console --name Ch06StudioBookings --output Ch06StudioBookings --framework net10.0 --use-program-main
 dotnet sln Ch06StudioBookings.sln add Ch06StudioBookings/Ch06StudioBookings.csproj
+dotnet add Ch06StudioBookings.Tests/Ch06StudioBookings.Tests.csproj reference Ch06StudioBookings/Ch06StudioBookings.csproj
 ```
 
-Implementeer de oefening in je nieuwe project, met namespace `Ch06StudioBookings` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject.
+Implementeer de oefening in je nieuwe project, met namespace `Ch06StudioBookings` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject. Maak het consoleproject eenmalig. Het toevoegen van de projectreferentie mag opnieuw: een bestaande referentie wordt niet dubbel toegevoegd.
 
 ```powershell
 dotnet run --project Ch06StudioBookings

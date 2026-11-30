@@ -24,11 +24,11 @@ public class ExerciseTests
     [Theory]
     [InlineData(0)]
     [InlineData(-1)]
-    [InlineData(11)]
     public void InvalidAmountsPreserveQuantity(int amount)
     {
         var item = new StockItem("P1", 10);
-        Assert.Throws<StockOperationException>(() => item.Take(amount));
+        var error = Assert.Throws<ArgumentOutOfRangeException>(() => item.Take(amount));
+        Assert.Equal("amount", error.ParamName);
         Assert.Equal(10, item.Quantity);
     }
     [Fact]
@@ -38,6 +38,13 @@ public class ExerciseTests
         Assert.Equal(0, new StockItem("P1", 0).Quantity);
         Assert.IsAssignableFrom<Exception>(new StockOperationException("Reason"));
         Assert.Equal("Reason", new StockOperationException("Reason").Message);
+    }
+    [Fact]
+    public void ExcessivePositiveAmountUsesDomainException()
+    {
+        var item = new StockItem("P1", 10);
+        Assert.Throws<StockOperationException>(() => item.Take(11));
+        Assert.Equal(10, item.Quantity);
     }
 
 }

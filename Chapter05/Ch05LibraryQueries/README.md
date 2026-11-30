@@ -1,15 +1,17 @@
 # 1. Library Recommendations: Filter, Sort, and Project
 
-Maak eerst de oefening uit hoofdstuk 5 van de cursus. De cursus blijft de opdracht; hieronder staat hoe je jouw eigen project koppelt aan de bestaande tests.
+Maak eerst de oefening uit hoofdstuk 5 van de cursus. De cursus blijft de opdracht; hieronder staan de gewone dotnet-opdrachten om je consoleproject te maken en aan de tests te koppelen.
 
-Voer deze opdrachten uit **vanuit deze map** (`Chapter05/Ch05LibraryQueries`):
+Voer deze opdrachten uit **vanuit de hoofdmap van de oefeningenrepo**:
 
-```powershell
-dotnet new console --name Ch05LibraryQueries --output Ch05LibraryQueries --framework net10.0
+```bash
+cd Chapter05/Ch05LibraryQueries
+dotnet new console --name Ch05LibraryQueries --output Ch05LibraryQueries --framework net10.0 --use-program-main
 dotnet sln Ch05LibraryQueries.sln add Ch05LibraryQueries/Ch05LibraryQueries.csproj
+dotnet add Ch05LibraryQueries.Tests/Ch05LibraryQueries.Tests.csproj reference Ch05LibraryQueries/Ch05LibraryQueries.csproj
 ```
 
-Implementeer de oefening in je nieuwe project, met namespace `Ch05LibraryQueries` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject.
+Implementeer de oefening in je nieuwe project, met namespace `Ch05LibraryQueries` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject. Maak het consoleproject eenmalig. Het toevoegen van de projectreferentie mag opnieuw: een bestaande referentie wordt niet dubbel toegevoegd.
 
 ```powershell
 dotnet run --project Ch05LibraryQueries

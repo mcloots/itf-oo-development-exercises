@@ -1,10 +1,12 @@
 # Gebruik als startrepo
 
-Deze map is een zelfstandige lokale Git-repo, buiten de cursusinhoud in `docs`. De repo bevat geen studentprojecten en geen uitwerkingen. De projectnamen en contracten volgen de 23 standalone oefeningen uit hoofdstuk 2–7; de oudere oefenreeksen, Apex en het vrije eigen project vallen buiten deze repo.
+Deze map is een zelfstandige lokale Git-repo, buiten de cursusinhoud in `docs`. De repo bevat geen studentprojecten en geen uitwerkingen. De projectnamen en contracten volgen de 23 standalone oefeningen uit hoofdstuk 2–7; de oudere oefenreeksen, de campus-uitleendienst en het vrije eigen project vallen buiten deze repo.
 
-Je kunt deze map later als GitHub template repository publiceren en per student een eigen private repo laten maken. Er is nu niets op GitHub aangemaakt of gepubliceerd. Iedere student begint met dezelfde tests en maakt de consoleprojecten zelf. Maak eventueel één startcommit voordat je de repo verspreidt; er is lokaal nog geen commit gemaakt.
+Deze lokale repo is gekoppeld aan `https://github.com/mcloots/itf-oo-development-exercises`. Je kunt de oefeningen via een template of een persoonlijke opdrachtrepo verdelen. Iedere student begint met dezelfde tests en maakt de consoleprojecten zelf. Controleer voor verspreiding welke lokale wijzigingen al naar de gedeelde repo zijn gepubliceerd.
 
 Elke oefening heeft een eigen solution. Daardoor blokkeren ontbrekende klassen in andere oefeningen de huidige oefening niet. In de beginsituatie is een bouwfout bij het testen verwacht: de student moet eerst het project en de gevraagde publieke onderdelen maken. Er staan geen lege implementaties, voorbeeldantwoorden of altijd groene placeholdertests in de repo.
+
+Studenten maken de projecten met `dotnet new console --use-program-main`, voegen ze met `dotnet sln add` aan de bestaande solution toe en leggen de testreferentie met `dotnet add ... reference ...`. Er is geen script nodig om projecten aan te maken. `Chapter02/Directory.Build.props` voegt voor de vier consoleprojecten een `InternalsVisibleTo`-assemblyattribuut toe, uitsluitend voor het bijbehorende testproject. Daardoor is de standaard interne `Program`-klasse vanuit de tests bereikbaar. Studenten schrijven nog steeds zelf de gevraagde publieke statische rekenmethoden naast `Main`. De assertions in de tests blijven ongewijzigd.
 
 De tests controleren voorbeeldgevallen en aanvullende waarden, grenzen, validatie, toestand na weigering, collectiegedrag, objectidentiteit en polymorfisme waar relevant. De testprojecten gebruiken .NET 10, xUnit 2 en de Visual Studio testadapter. Pakketversies staan vast per project. Eerste restore kan internet vereisen.
 

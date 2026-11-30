@@ -1,15 +1,17 @@
 # 1. Parcel Prices: One Shared Calculation
 
-Maak eerst de oefening uit hoofdstuk 6 van de cursus. De cursus blijft de opdracht; hieronder staat hoe je jouw eigen project koppelt aan de bestaande tests.
+Maak eerst de oefening uit hoofdstuk 6 van de cursus. De cursus blijft de opdracht; hieronder staan de gewone dotnet-opdrachten om je consoleproject te maken en aan de tests te koppelen.
 
-Voer deze opdrachten uit **vanuit deze map** (`Chapter06/Ch06Parcels`):
+Voer deze opdrachten uit **vanuit de hoofdmap van de oefeningenrepo**:
 
-```powershell
-dotnet new console --name Ch06Parcels --output Ch06Parcels --framework net10.0
+```bash
+cd Chapter06/Ch06Parcels
+dotnet new console --name Ch06Parcels --output Ch06Parcels --framework net10.0 --use-program-main
 dotnet sln Ch06Parcels.sln add Ch06Parcels/Ch06Parcels.csproj
+dotnet add Ch06Parcels.Tests/Ch06Parcels.Tests.csproj reference Ch06Parcels/Ch06Parcels.csproj
 ```
 
-Implementeer de oefening in je nieuwe project, met namespace `Ch06Parcels` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject.
+Implementeer de oefening in je nieuwe project, met namespace `Ch06Parcels` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject. Maak het consoleproject eenmalig. Het toevoegen van de projectreferentie mag opnieuw: een bestaande referentie wordt niet dubbel toegevoegd.
 
 ```powershell
 dotnet run --project Ch06Parcels

@@ -1,15 +1,17 @@
 # 2. Seat Booking: Protect Capacity
 
-Maak eerst de oefening uit hoofdstuk 7 van de cursus. De cursus blijft de opdracht; hieronder staat hoe je jouw eigen project koppelt aan de bestaande tests.
+Maak eerst de oefening uit hoofdstuk 7 van de cursus. De cursus blijft de opdracht; hieronder staan de gewone dotnet-opdrachten om je consoleproject te maken en aan de tests te koppelen.
 
-Voer deze opdrachten uit **vanuit deze map** (`Chapter07/Ch07Booking`):
+Voer deze opdrachten uit **vanuit de hoofdmap van de oefeningenrepo**:
 
-```powershell
-dotnet new console --name Ch07Booking --output Ch07Booking --framework net10.0
+```bash
+cd Chapter07/Ch07Booking
+dotnet new console --name Ch07Booking --output Ch07Booking --framework net10.0 --use-program-main
 dotnet sln Ch07Booking.sln add Ch07Booking/Ch07Booking.csproj
+dotnet add Ch07Booking.Tests/Ch07Booking.Tests.csproj reference Ch07Booking/Ch07Booking.csproj
 ```
 
-Implementeer de oefening in je nieuwe project, met namespace `Ch07Booking` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject.
+Implementeer de oefening in je nieuwe project, met namespace `Ch07Booking` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject. Maak het consoleproject eenmalig. Het toevoegen van de projectreferentie mag opnieuw: een bestaande referentie wordt niet dubbel toegevoegd.
 
 ```powershell
 dotnet run --project Ch07Booking
@@ -40,5 +42,7 @@ public BookingOperationException(string message) : base(message)
 ```
 
 ## Zelf controleren
+
+Een nul- of negatieve waarde voor `seats` geeft `ArgumentOutOfRangeException` met `ParamName` gelijk aan `"seats"`. Een positieve aanvraag die de huidige toestand niet toelaat, geeft `BookingOperationException`. Beide weigeringen laten de toestand ongewijzigd.
 
 Vergelijk ook je console-uitvoer met de cursus. UML, verklaringen, gekozen constructies en de scheiding tussen console en domeinklassen blijven onderdeel van de oefening; groene tests bewijzen die niet.

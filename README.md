@@ -1,21 +1,22 @@
-# OO Development — oefeningen hoofdstuk 2–7
+# OO Development: oefeningen hoofdstuk 2–7
 
-Deze startrepo bevat **23 solutions met elk een xUnit-testproject**. Je maakt elk consoleproject zelf en schrijft zelf de oplossing. Vereist: .NET SDK 10 en toegang tot NuGet bij de eerste restore.
+Deze startrepo bevat **23 solutions met elk een xUnit-testproject**. Je maakt het consoleproject met gewone `dotnet`-opdrachten en schrijft zelf de oplossing. Vereist: .NET SDK 10 en toegang tot NuGet bij de eerste restore.
 
 ## Beginnen
 
-1. Open de map van de oefening waarmee je bezig bent, bijvoorbeeld `Chapter02/Ch02ParcelDelivery`.
-2. Volg de README in die map om zelf het consoleproject te maken en aan de bestaande solution toe te voegen.
+1. Open de hoofdmap van deze repo in een terminal.
+2. Volg de dotnet-opdrachten uit de README van jouw oefening om het consoleproject te maken en de testreferentie toe te voegen.
 3. Maak de oefening uit de cursus. Gebruik de projectnaam, namespace en publieke onderdelen uit de lokale README.
 4. Voer je consoleprogramma uit en vergelijk het resultaat met de cursus.
 5. Voer de tests uit. Verbeter je eigen code en herhaal.
 
 Voorbeeld, vanuit de hoofdmap van deze repo:
 
-```powershell
+```bash
 cd Chapter02/Ch02ParcelDelivery
-dotnet new console --name Ch02ParcelDelivery --output Ch02ParcelDelivery --framework net10.0
+dotnet new console --name Ch02ParcelDelivery --output Ch02ParcelDelivery --framework net10.0 --use-program-main
 dotnet sln Ch02ParcelDelivery.sln add Ch02ParcelDelivery/Ch02ParcelDelivery.csproj
+dotnet add Ch02ParcelDelivery.Tests/Ch02ParcelDelivery.Tests.csproj reference Ch02ParcelDelivery/Ch02ParcelDelivery.csproj
 # Schrijf nu zelf je oplossing in het nieuwe consoleproject.
 dotnet run --project Ch02ParcelDelivery
 dotnet test Ch02ParcelDelivery.sln
@@ -35,10 +36,16 @@ Ch02ParcelDelivery/
 
 Open in Visual Studio de bestaande `.sln`. In VS Code open je de hele oefenmap, zodat de solution en beide projecten zichtbaar zijn. De projectreferentie van het testproject staat al klaar.
 
+De optie `--use-program-main` maakt de namespace, `Program` en `Main` aan. De andere opdrachten voegen het project aan de solution toe en koppelen het testproject aan je app. Maak het consoleproject eenmalig; het referentiecommando mag opnieuw worden uitgevoerd en maakt geen dubbele referentie. Je hoeft de projectbestanden niet met de hand te bewerken.
+
+Schrijf de rekenmethoden van hoofdstuk 2 binnen `Program`, naast `Main`, als `public static` methoden. Laat de standaard gegenereerde klasse en het startpunt staan. `Chapter02/Directory.Build.props` geeft de bijbehorende tests toegang tot die klasse; je hoeft `Program` niet zelf publiek te maken. Tot de gevraagde methoden en klassen bestaan, kunnen tests nog een bouwfout geven. Daarna controleren ze het gedrag van je eigen implementatie.
+
+De gewone dotnet-opdrachten werken ook in de standaardterminal op macOS en Linux. PowerShell is alleen nodig voor het optionele script dat meerdere gemaakte oefeningen test.
+
 ## Bouwfout of falende test?
 
 - **Project ontbreekt:** maak het consoleproject op het pad uit de lokale README. De startrepo bevat bewust nog geen studentprojecten.
-- **Type of methode ontbreekt / niet toegankelijk:** implementeer de gevraagde publieke onderdelen met de juiste namespace. Hoofdstuk 2 gebruikt een expliciete publieke `Program`-klasse met publieke statische methoden.
+- **Type of methode ontbreekt / niet toegankelijk:** controleer de namespace en implementeer de gevraagde publieke onderdelen. Schrijf de rekenmethoden van hoofdstuk 2 als `public static` methoden naast `Main` en behoud het meegeleverde `Chapter02/Directory.Build.props`.
 - **Een test faalt:** het project compileert, maar een gecontroleerd resultaat klopt nog niet. Lees de testnaam en het verwachte en werkelijke resultaat.
 - **Alles groen:** de gecontroleerde gedragingen slagen. Controleer nog steeds je UML, consoleprogramma, verklaringen en de gevraagde aanpak (bijvoorbeeld loops, LINQ of overerving).
 
@@ -79,7 +86,7 @@ De eerste twee opdrachten slaan nog niet aangemaakte projecten over en melden di
 | 6 | [Ch06Parcels](Chapter06/Ch06Parcels/) | Parcel Prices: One Shared Calculation |
 | 6 | [Ch06Equipment](Chapter06/Ch06Equipment/) | Rental Equipment: Two Children |
 | 6 | [Ch06StudioBookings](Chapter06/Ch06StudioBookings/) | Studio Bookings: Inheritance and Association |
-| 6 | [Ch06PrinterPlanning](Chapter06/Ch06PrinterPlanning/) | Printer Planning: Keep Your LINQ Skills |
+| 6 | [Ch06PrinterPlanning](Chapter06/Ch06PrinterPlanning/) | Printer Planning: Keep Your Functional Programming Skills |
 | 7 | [Ch07Account](Chapter07/Ch07Account/) | Bank Account: Refuse a Withdrawal |
 | 7 | [Ch07Booking](Chapter07/Ch07Booking/) | Seat Booking: Protect Capacity |
 | 7 | [Ch07Stock](Chapter07/Ch07Stock/) | Stock Item: Keep the Last Valid Quantity |

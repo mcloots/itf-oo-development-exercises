@@ -1,15 +1,17 @@
 # 2. A Lunch Order That Owns Its Total
 
-Maak eerst de oefening uit hoofdstuk 3 van de cursus. De cursus blijft de opdracht; hieronder staat hoe je jouw eigen project koppelt aan de bestaande tests.
+Maak eerst de oefening uit hoofdstuk 3 van de cursus. De cursus blijft de opdracht; hieronder staan de gewone dotnet-opdrachten om je consoleproject te maken en aan de tests te koppelen.
 
-Voer deze opdrachten uit **vanuit deze map** (`Chapter03/Ch03LunchOrder`):
+Voer deze opdrachten uit **vanuit de hoofdmap van de oefeningenrepo**:
 
-```powershell
-dotnet new console --name Ch03LunchOrder --output Ch03LunchOrder --framework net10.0
+```bash
+cd Chapter03/Ch03LunchOrder
+dotnet new console --name Ch03LunchOrder --output Ch03LunchOrder --framework net10.0 --use-program-main
 dotnet sln Ch03LunchOrder.sln add Ch03LunchOrder/Ch03LunchOrder.csproj
+dotnet add Ch03LunchOrder.Tests/Ch03LunchOrder.Tests.csproj reference Ch03LunchOrder/Ch03LunchOrder.csproj
 ```
 
-Implementeer de oefening in je nieuwe project, met namespace `Ch03LunchOrder` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject.
+Implementeer de oefening in je nieuwe project, met namespace `Ch03LunchOrder` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject. Maak het consoleproject eenmalig. Het toevoegen van de projectreferentie mag opnieuw: een bestaande referentie wordt niet dubbel toegevoegd.
 
 ```powershell
 dotnet run --project Ch03LunchOrder
