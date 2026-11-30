@@ -40,7 +40,7 @@ De optie `--use-program-main` maakt de namespace, `Program` en `Main` aan. De an
 
 Schrijf de rekenmethoden van hoofdstuk 2 binnen `Program`, naast `Main`, als `public static` methoden. Laat de standaard gegenereerde klasse en het startpunt staan. `Chapter02/Directory.Build.props` geeft de bijbehorende tests toegang tot die klasse; je hoeft `Program` niet zelf publiek te maken. Tot de gevraagde methoden en klassen bestaan, kunnen tests nog een bouwfout geven. Daarna controleren ze het gedrag van je eigen implementatie.
 
-De gewone dotnet-opdrachten werken ook in de standaardterminal op macOS en Linux. PowerShell is alleen nodig voor het optionele script dat meerdere gemaakte oefeningen test.
+De gewone dotnet-opdrachten werken in PowerShell en in de standaardterminal op macOS en Linux.
 
 ## Bouwfout of falende test?
 
@@ -51,17 +51,15 @@ De gewone dotnet-opdrachten werken ook in de standaardterminal op macOS en Linux
 
 Verander geen tests om ze groen te krijgen. Geldige alternatieve implementaties kunnen dezelfde tests doorstaan. De tests schrijven geen private veldnamen of exacte console-opmaak voor. Sommige gevraagde domeinbeschrijvingen worden wel inhoudelijk gecontroleerd. Bij hoofdstuk 2 testen we de rekenmethoden met geldige invoer; controle van ongeldige invoer in het consoleprogramma blijft een handmatige check.
 
-## Meerdere gemaakte oefeningen controleren
+## Tests uitvoeren
 
-Vanuit de hoofdmap, in PowerShell:
+Voer `dotnet test` uit vanuit de oefenmap met de bestaande solution:
 
-```powershell
-./Test-Exercises.ps1
-./Test-Exercises.ps1 -Chapter 3
-./Test-Exercises.ps1 -Exercise Ch07Account
+```bash
+dotnet test Ch02ParcelDelivery.sln
 ```
 
-De eerste twee opdrachten slaan nog niet aangemaakte projecten over en melden die afzonderlijk. Een expliciet gekozen oefening zonder project geeft een fout. Gebruik de losse `dotnet test`-opdracht in de oefenmap als je liever zonder script werkt.
+Gebruik de solutionnaam van jouw oefening. Herhaal deze opdracht na wijzigingen in je code.
 
 ## Oefeningen
 
@@ -90,7 +88,3 @@ De eerste twee opdrachten slaan nog niet aangemaakte projecten over en melden di
 | 7 | [Ch07Account](Chapter07/Ch07Account/) | Bank Account: Refuse a Withdrawal |
 | 7 | [Ch07Booking](Chapter07/Ch07Booking/) | Seat Booking: Protect Capacity |
 | 7 | [Ch07Stock](Chapter07/Ch07Stock/) | Stock Item: Keep the Last Valid Quantity |
-
-## Voor de docent
-
-Zie [TEACHER.md](TEACHER.md) voor het gebruik als startrepo per student en de grenzen van de automatische controles.
