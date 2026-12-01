@@ -1,8 +1,10 @@
 # 2. Seat Booking: Protect Capacity
 
-Maak eerst de oefening uit hoofdstuk 7 van de cursus. De cursus blijft de opdracht; hieronder staan de gewone dotnet-opdrachten om je consoleproject te maken en aan de tests te koppelen.
+Follow the Chapter 7 assignment in the course.
 
-Voer deze opdrachten uit **vanuit de hoofdmap van de oefeningenrepo**:
+## Setup
+
+Run once from the **repository root**:
 
 ```bash
 cd Chapter07/Ch07Booking
@@ -11,18 +13,24 @@ dotnet sln Ch07Booking.sln add Ch07Booking/Ch07Booking.csproj
 dotnet add Ch07Booking.Tests/Ch07Booking.Tests.csproj reference Ch07Booking/Ch07Booking.csproj
 ```
 
-Implementeer de oefening in je nieuwe project, met namespace `Ch07Booking` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject. Maak het consoleproject eenmalig. Het toevoegen van de projectreferentie mag opnieuw: een bestaande referentie wordt niet dubbel toegevoegd.
+Open this exercise folder in VS Code. Write your solution in `Ch07Booking/` using namespace `Ch07Booking`.
 
-```powershell
+Use one file per class. Make the tested classes and methods `public`, and keep test files in the supplied test project.
+
+## Run and Test
+
+From this exercise folder:
+
+```bash
 dotnet run --project Ch07Booking
 dotnet test Ch07Booking.sln
 ```
 
-Zolang het project of een gevraagd onderdeel ontbreekt, krijg je een bouwfout. Zodra alles compileert, tonen de tests welke gecontroleerde gedragingen slagen of falen. Verander de tests niet om een fout te verbergen.
+Keep the supplied tests unchanged. Tests cannot compile until the required members exist. Also check the console output and any UML or explanations required by the assignment.
 
-## Verwachte publieke onderdelen
+## Required Members
 
-Dit overzicht toont namen en signatures, geen uitwerking. Gebruik de cursus voor validatieregels en toegangsrechten.
+Use these names and signatures. Follow the course assignment for behavior and validation.
 
 ### SeatBooking.cs
 
@@ -40,9 +48,3 @@ public void Reserve(int seats)
 public class BookingOperationException : Exception
 public BookingOperationException(string message) : base(message)
 ```
-
-## Zelf controleren
-
-Een nul- of negatieve waarde voor `seats` geeft `ArgumentOutOfRangeException` met `ParamName` gelijk aan `"seats"`. Een positieve aanvraag die de huidige toestand niet toelaat, geeft `BookingOperationException`. Beide weigeringen laten de toestand ongewijzigd.
-
-Vergelijk ook je console-uitvoer met de cursus. UML, verklaringen, gekozen constructies en de scheiding tussen console en domeinklassen blijven onderdeel van de oefening; groene tests bewijzen die niet.

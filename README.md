@@ -1,69 +1,54 @@
-# OO Development: oefeningen hoofdstuk 2–7
+# OO Development: Student Projects and Exercises
 
-Deze startrepo bevat **23 solutions met elk een xUnit-testproject**. Je maakt het consoleproject met gewone `dotnet`-opdrachten en schrijft zelf de oplossing. Vereist: .NET SDK 10 en toegang tot NuGet bij de eerste restore.
+Keep all your course .NET projects in this repository, including examples and Campus Lending. Chapters 2–7 provide **23 exercise solutions with xUnit test projects**; create the console apps yourself.
 
-## Beginnen
+**Requirements:** .NET 10 SDK, Git, and internet access for the first package restore. Keep `global.json` unchanged.
 
-1. Open de hoofdmap van deze repo in een terminal.
-2. Volg de dotnet-opdrachten uit de README van jouw oefening om het consoleproject te maken en de testreferentie toe te voegen.
-3. Maak de oefening uit de cursus. Gebruik de projectnaam, namespace en publieke onderdelen uit de lokale README.
-4. Voer je consoleprogramma uit en vergelijk het resultaat met de cursus.
-5. Voer de tests uit. Verbeter je eigen code en herhaal.
+## Folders
 
-Voorbeeld, vanuit de hoofdmap van deze repo:
+| Folder | Contents |
+| :--- | :--- |
+| [Examples](Examples/) | Setup apps, syntax labs, and small examples; one subfolder per project. |
+| [CampusLending](CampusLending/) | Guided app, tests, and web projects for Chapters 1–10. |
+| [Chapter01](Chapter01/) | Standalone Chapter 1 apps. |
+| `Chapter02/`–`Chapter07/` | Supplied exercise solutions and tests, plus your apps. |
+| [Chapter08](Chapter08/) | Libraries and sibling test projects. |
+| [Chapter09](Chapter09/) | MVC apps and sibling test projects. |
+| [Chapter10](Chapter10/) | Persistence apps, sibling tests, and local EF tool manifest. |
+| [ExtraPractice](ExtraPractice/) | Optional extra exercises. |
+| [PersonalProject](PersonalProject/) | Optional personal project. |
 
-```bash
-cd Chapter02/Ch02ParcelDelivery
-dotnet new console --name Ch02ParcelDelivery --output Ch02ParcelDelivery --framework net10.0 --use-program-main
-dotnet sln Ch02ParcelDelivery.sln add Ch02ParcelDelivery/Ch02ParcelDelivery.csproj
-dotnet add Ch02ParcelDelivery.Tests/Ch02ParcelDelivery.Tests.csproj reference Ch02ParcelDelivery/Ch02ParcelDelivery.csproj
-# Schrijf nu zelf je oplossing in het nieuwe consoleproject.
-dotnet run --project Ch02ParcelDelivery
-dotnet test Ch02ParcelDelivery.sln
-```
+Create projects in the appropriate folder using the course's start steps. For Chapters 2–7, follow the local exercise README: its setup commands start from the repository root. Open the whole exercise folder in VS Code so both the app and tests are visible.
 
-De map ziet er daarna zo uit:
+For Campus Lending, use `CampusLending/` as the shared parent. The console project belongs at `CampusLending/CampusLending/CampusLending.csproj`; its test and web projects go beside the inner app folder. If you already created projects elsewhere, move them into the matching repository folder and preserve their relative references.
 
-```text
-Ch02ParcelDelivery/
-  Ch02ParcelDelivery.sln
-  README.md
-  Ch02ParcelDelivery.Tests/       # al aanwezig
-  Ch02ParcelDelivery/             # maak je zelf
-    Ch02ParcelDelivery.csproj
-    Program.cs
-```
+## Commit and Push
 
-Open in Visual Studio de bestaande `.sln`. In VS Code open je de hele oefenmap, zodat de solution en beide projecten zichtbaar zijn. De projectreferentie van het testproject staat al klaar.
+Clone your teacher-provided personal repository. If none is provided, fork the [starter repository](https://github.com/mcloots/itf-oo-development-exercises) on GitHub and clone your fork. Use this same repository for all course projects.
 
-De optie `--use-program-main` maakt de namespace, `Program` en `Main` aan. De andere opdrachten voegen het project aan de solution toe en koppelen het testproject aan je app. Maak het consoleproject eenmalig; het referentiecommando mag opnieuw worden uitgevoerd en maakt geen dubbele referentie. Je hoeft de projectbestanden niet met de hand te bewerken.
-
-Schrijf de rekenmethoden van hoofdstuk 2 binnen `Program`, naast `Main`, als `public static` methoden. Laat de standaard gegenereerde klasse en het startpunt staan. `Chapter02/Directory.Build.props` geeft de bijbehorende tests toegang tot die klasse; je hoeft `Program` niet zelf publiek te maken. Tot de gevraagde methoden en klassen bestaan, kunnen tests nog een bouwfout geven. Daarna controleren ze het gedrag van je eigen implementatie.
-
-De gewone dotnet-opdrachten werken in PowerShell en in de standaardterminal op macOS en Linux.
-
-## Bouwfout of falende test?
-
-- **Project ontbreekt:** maak het consoleproject op het pad uit de lokale README. De startrepo bevat bewust nog geen studentprojecten.
-- **Type of methode ontbreekt / niet toegankelijk:** controleer de namespace en implementeer de gevraagde publieke onderdelen. Schrijf de rekenmethoden van hoofdstuk 2 als `public static` methoden naast `Main` en behoud het meegeleverde `Chapter02/Directory.Build.props`.
-- **Een test faalt:** het project compileert, maar een gecontroleerd resultaat klopt nog niet. Lees de testnaam en het verwachte en werkelijke resultaat.
-- **Alles groen:** de gecontroleerde gedragingen slagen. Controleer nog steeds je UML, consoleprogramma, verklaringen en de gevraagde aanpak (bijvoorbeeld loops, LINQ of overerving).
-
-Verander geen tests om ze groen te krijgen. Geldige alternatieve implementaties kunnen dezelfde tests doorstaan. De tests schrijven geen private veldnamen of exacte console-opmaak voor. Sommige gevraagde domeinbeschrijvingen worden wel inhoudelijk gecontroleerd. Bij hoofdstuk 2 testen we de rekenmethoden met geldige invoer; controle van ongeldige invoer in het consoleprogramma blijft een handmatige check.
-
-## Tests uitvoeren
-
-Voer `dotnet test` uit vanuit de oefenmap met de bestaande solution:
+After each lesson or working step, run from the **repository root**:
 
 ```bash
-dotnet test Ch02ParcelDelivery.sln
+git status
+git add .
+git diff --cached --stat
+git commit -m "Complete Campus Lending borrowing actions"
+git push
 ```
 
-Gebruik de solutionnaam van jouw oefening. Herhaal deze opdracht na wijzigingen in je code.
+Review the staged files and choose a message describing your changes. Include source files, project/solution files, EF migrations, model snapshots, and local tool manifests. Build output and local databases are ignored. Keep secrets out of committed files. Optional projects remain optional; push them if you work on them.
 
-## Oefeningen
+## Test Feedback
 
-| Hoofdstuk | Map / projectnaam | Oefening |
+- **Build error:** check the project path, namespace, required members, and accessibility. In Chapter 2, put `public static` calculation methods beside `Main` and keep `Chapter02/Directory.Build.props`.
+- **Failing test:** compare the expected and actual results, fix your code, and rerun.
+- **Passing tests:** also check console output, UML, explanations, and the required approach against the course assignment.
+
+Keep the supplied tests unchanged. Use each exercise README's run and test commands from that exercise folder. These commands work in PowerShell, Bash, and zsh.
+
+## Exercises
+
+| Chapter | Project | Exercise |
 | :--- | :--- | :--- |
 | 2 | [Ch02ParcelDelivery](Chapter02/Ch02ParcelDelivery/) | Parcel Delivery Quote |
 | 2 | [Ch02MuseumAdmission](Chapter02/Ch02MuseumAdmission/) | Museum Admission |

@@ -1,8 +1,10 @@
 # 1. Parcel Prices: One Shared Calculation
 
-Maak eerst de oefening uit hoofdstuk 6 van de cursus. De cursus blijft de opdracht; hieronder staan de gewone dotnet-opdrachten om je consoleproject te maken en aan de tests te koppelen.
+Follow the Chapter 6 assignment in the course.
 
-Voer deze opdrachten uit **vanuit de hoofdmap van de oefeningenrepo**:
+## Setup
+
+Run once from the **repository root**:
 
 ```bash
 cd Chapter06/Ch06Parcels
@@ -11,18 +13,24 @@ dotnet sln Ch06Parcels.sln add Ch06Parcels/Ch06Parcels.csproj
 dotnet add Ch06Parcels.Tests/Ch06Parcels.Tests.csproj reference Ch06Parcels/Ch06Parcels.csproj
 ```
 
-Implementeer de oefening in je nieuwe project, met namespace `Ch06Parcels` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject. Maak het consoleproject eenmalig. Het toevoegen van de projectreferentie mag opnieuw: een bestaande referentie wordt niet dubbel toegevoegd.
+Open this exercise folder in VS Code. Write your solution in `Ch06Parcels/` using namespace `Ch06Parcels`.
 
-```powershell
+Use one file per class. Make the tested classes and methods `public`, and keep test files in the supplied test project.
+
+## Run and Test
+
+From this exercise folder:
+
+```bash
 dotnet run --project Ch06Parcels
 dotnet test Ch06Parcels.sln
 ```
 
-Zolang het project of een gevraagd onderdeel ontbreekt, krijg je een bouwfout. Zodra alles compileert, tonen de tests welke gecontroleerde gedragingen slagen of falen. Verander de tests niet om een fout te verbergen.
+Keep the supplied tests unchanged. Tests cannot compile until the required members exist. Also check the console output and any UML or explanations required by the assignment.
 
-## Verwachte publieke onderdelen
+## Required Members
 
-Dit overzicht toont namen en signatures, geen uitwerking. Gebruik de cursus voor validatieregels en toegangsrechten.
+Use these names and signatures. Follow the course assignment for behavior and validation.
 
 ### Parcel.cs
 
@@ -43,7 +51,3 @@ public string TrackingCode { get; }
 public ExpressParcel(string code, decimal weight, string trackingCode)
 public string GetTrackingDescription()
 ```
-
-## Zelf controleren
-
-Vergelijk ook je console-uitvoer met de cursus. UML, verklaringen, gekozen constructies en de scheiding tussen console en domeinklassen blijven onderdeel van de oefening; groene tests bewijzen die niet.

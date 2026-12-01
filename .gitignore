@@ -1,6 +1,19 @@
 **/bin/
 **/obj/
 **/TestResults/
-.vs/
+**/.vs/
 *.user
 *.suo
+
+# Local SQLite data (commit migrations and model snapshots instead)
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Local secrets
+.env
+.env.*
+!.env.example

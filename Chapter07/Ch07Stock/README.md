@@ -1,8 +1,10 @@
 # 3. Stock Item: Keep the Last Valid Quantity
 
-Maak eerst de oefening uit hoofdstuk 7 van de cursus. De cursus blijft de opdracht; hieronder staan de gewone dotnet-opdrachten om je consoleproject te maken en aan de tests te koppelen.
+Follow the Chapter 7 assignment in the course.
 
-Voer deze opdrachten uit **vanuit de hoofdmap van de oefeningenrepo**:
+## Setup
+
+Run once from the **repository root**:
 
 ```bash
 cd Chapter07/Ch07Stock
@@ -11,18 +13,24 @@ dotnet sln Ch07Stock.sln add Ch07Stock/Ch07Stock.csproj
 dotnet add Ch07Stock.Tests/Ch07Stock.Tests.csproj reference Ch07Stock/Ch07Stock.csproj
 ```
 
-Implementeer de oefening in je nieuwe project, met namespace `Ch07Stock` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject. Maak het consoleproject eenmalig. Het toevoegen van de projectreferentie mag opnieuw: een bestaande referentie wordt niet dubbel toegevoegd.
+Open this exercise folder in VS Code. Write your solution in `Ch07Stock/` using namespace `Ch07Stock`.
 
-```powershell
+Use one file per class. Make the tested classes and methods `public`, and keep test files in the supplied test project.
+
+## Run and Test
+
+From this exercise folder:
+
+```bash
 dotnet run --project Ch07Stock
 dotnet test Ch07Stock.sln
 ```
 
-Zolang het project of een gevraagd onderdeel ontbreekt, krijg je een bouwfout. Zodra alles compileert, tonen de tests welke gecontroleerde gedragingen slagen of falen. Verander de tests niet om een fout te verbergen.
+Keep the supplied tests unchanged. Tests cannot compile until the required members exist. Also check the console output and any UML or explanations required by the assignment.
 
-## Verwachte publieke onderdelen
+## Required Members
 
-Dit overzicht toont namen en signatures, geen uitwerking. Gebruik de cursus voor validatieregels en toegangsrechten.
+Use these names and signatures. Follow the course assignment for behavior and validation.
 
 ### StockItem.cs
 
@@ -40,9 +48,3 @@ public void Take(int amount)
 public class StockOperationException : Exception
 public StockOperationException(string message) : base(message)
 ```
-
-## Zelf controleren
-
-Een nul- of negatieve waarde voor `amount` geeft `ArgumentOutOfRangeException` met `ParamName` gelijk aan `"amount"`. Een positieve aanvraag die de huidige toestand niet toelaat, geeft `StockOperationException`. Beide weigeringen laten de toestand ongewijzigd.
-
-Vergelijk ook je console-uitvoer met de cursus. UML, verklaringen, gekozen constructies en de scheiding tussen console en domeinklassen blijven onderdeel van de oefening; groene tests bewijzen die niet.

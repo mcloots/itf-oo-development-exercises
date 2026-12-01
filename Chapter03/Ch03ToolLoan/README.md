@@ -1,8 +1,10 @@
 # 3. A Tool Loan with Allowed Actions
 
-Maak eerst de oefening uit hoofdstuk 3 van de cursus. De cursus blijft de opdracht; hieronder staan de gewone dotnet-opdrachten om je consoleproject te maken en aan de tests te koppelen.
+Follow the Chapter 3 assignment in the course.
 
-Voer deze opdrachten uit **vanuit de hoofdmap van de oefeningenrepo**:
+## Setup
+
+Run once from the **repository root**:
 
 ```bash
 cd Chapter03/Ch03ToolLoan
@@ -11,18 +13,24 @@ dotnet sln Ch03ToolLoan.sln add Ch03ToolLoan/Ch03ToolLoan.csproj
 dotnet add Ch03ToolLoan.Tests/Ch03ToolLoan.Tests.csproj reference Ch03ToolLoan/Ch03ToolLoan.csproj
 ```
 
-Implementeer de oefening in je nieuwe project, met namespace `Ch03ToolLoan` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject. Maak het consoleproject eenmalig. Het toevoegen van de projectreferentie mag opnieuw: een bestaande referentie wordt niet dubbel toegevoegd.
+Open this exercise folder in VS Code. Write your solution in `Ch03ToolLoan/` using namespace `Ch03ToolLoan`.
 
-```powershell
+Use one file per class. Make the tested classes and methods `public`, and keep test files in the supplied test project.
+
+## Run and Test
+
+From this exercise folder:
+
+```bash
 dotnet run --project Ch03ToolLoan
 dotnet test Ch03ToolLoan.sln
 ```
 
-Zolang het project of een gevraagd onderdeel ontbreekt, krijg je een bouwfout. Zodra alles compileert, tonen de tests welke gecontroleerde gedragingen slagen of falen. Verander de tests niet om een fout te verbergen.
+Keep the supplied tests unchanged. Tests cannot compile until the required members exist. Also check the console output and any UML or explanations required by the assignment.
 
-## Verwachte publieke onderdelen
+## Required Members
 
-Dit overzicht toont namen en signatures, geen uitwerking. Gebruik de cursus voor validatieregels en toegangsrechten.
+Use these names and signatures. Follow the course assignment for behavior and validation.
 
 ### ToolLoan.cs
 
@@ -35,7 +43,3 @@ public bool GetIsBorrowed()
 public bool Borrow(string borrower)
 public bool ReturnTool()
 ```
-
-## Zelf controleren
-
-Vergelijk ook je console-uitvoer met de cursus. UML, verklaringen, gekozen constructies en de scheiding tussen console en domeinklassen blijven onderdeel van de oefening; groene tests bewijzen die niet.

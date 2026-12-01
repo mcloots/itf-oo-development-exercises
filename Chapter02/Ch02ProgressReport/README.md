@@ -1,8 +1,10 @@
 # 4. Diagnose a Wrong Progress Report
 
-Maak eerst de oefening uit hoofdstuk 2 van de cursus. De cursus blijft de opdracht; hieronder staan de gewone dotnet-opdrachten om je consoleproject te maken en aan de tests te koppelen.
+Follow the Chapter 2 assignment in the course.
 
-Voer deze opdrachten uit **vanuit de hoofdmap van de oefeningenrepo**:
+## Setup
+
+Run once from the **repository root**:
 
 ```bash
 cd Chapter02/Ch02ProgressReport
@@ -11,25 +13,25 @@ dotnet sln Ch02ProgressReport.sln add Ch02ProgressReport/Ch02ProgressReport.cspr
 dotnet add Ch02ProgressReport.Tests/Ch02ProgressReport.Tests.csproj reference Ch02ProgressReport/Ch02ProgressReport.csproj
 ```
 
-Implementeer de oefening in je nieuwe project, met namespace `Ch02ProgressReport` en één bestand per klasse. Maak de geteste klassen en methoden `public`. Het testproject verwijst al naar het juiste pad. Voeg geen testbestanden toe aan je consoleproject. Maak het consoleproject eenmalig. Het toevoegen van de projectreferentie mag opnieuw: een bestaande referentie wordt niet dubbel toegevoegd.
+Open this exercise folder in VS Code. Write your solution in `Ch02ProgressReport/` using namespace `Ch02ProgressReport`.
 
-```powershell
+Keep the generated `Program` class and `Main`. Add the calculation methods as `public static` methods beside `Main`. Keep `Chapter02/Directory.Build.props`; it lets the tests access `Program` without making the class public. Validate console input as required by the assignment; the calculation tests use valid input.
+
+## Run and Test
+
+From this exercise folder:
+
+```bash
 dotnet run --project Ch02ProgressReport
 dotnet test Ch02ProgressReport.sln
 ```
 
-Zolang het project of een gevraagd onderdeel ontbreekt, krijg je een bouwfout. Zodra alles compileert, tonen de tests welke gecontroleerde gedragingen slagen of falen. Verander de tests niet om een fout te verbergen.
+Keep the supplied tests unchanged. Tests cannot compile until the required members exist. Also check the console output and any UML or explanations required by the assignment.
 
-De optie `--use-program-main` maakt een `Program`-klasse en `Main` aan. Laat die structuur staan en voeg je eigen `public static` rekenmethoden naast `Main` toe. De meegeleverde projectinstelling in `Chapter02/Directory.Build.props` geeft de bijbehorende tests toegang tot de standaard `Program`-klasse; je hoeft die klasse niet zelf publiek te maken. Losse methoden bij top-level statements zijn lokaal en niet bereikbaar vanuit het testproject. Dit gaat alleen over de structuur; werk de berekeningen zelf uit. Ongeldige invoer moet de aanroeper vóór de berekening weigeren, zoals de cursus vraagt. De rekentests roepen daarom alleen geldige invoer aan.
+## Required Members
 
-## Verwachte publieke onderdelen
-
-Dit overzicht beschrijft de gevraagde rekenmethoden, geen uitwerking. Vertaal de beschrijvingen zelf naar C# en gebruik de cursus voor de validatieregels. Laat de gegenereerde Program-klasse staan; die hoeft niet publiek te worden gemaakt.
+Translate these method descriptions into C# declarations:
 
 ### Program.cs
 
-- Implementeer een methode `CalculateCompletionPercentage` met parameters `int completed` en `int planned` die een decimal teruggeeft.
-
-## Zelf controleren
-
-Vergelijk ook je console-uitvoer met de cursus. UML, verklaringen, gekozen constructies en de scheiding tussen console en domeinklassen blijven onderdeel van de oefening; groene tests bewijzen die niet.
+- `CalculateCompletionPercentage`: takes `int completed` and `int planned` and returns a decimal.
