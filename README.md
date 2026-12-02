@@ -9,8 +9,8 @@ Keep all your course .NET projects in this repository, including examples and Ca
 | Folder | Contents |
 | :--- | :--- |
 | [Examples](Examples/) | Setup apps, syntax labs, and small examples; one subfolder per project. |
-| [CampusLending](CampusLending/) | Guided app, tests, and web projects for Chapters 1–10. |
-| [Chapter01](Chapter01/) | Standalone Chapter 1 apps. |
+| [CampusLending](CampusLending/) | Guided object app, tests, and web projects for Chapters 3–10. |
+| [Chapter01](Chapter01/) | Included CSharpBasics starter and standalone typed-calculation apps. |
 | `Chapter02/`–`Chapter07/` | Supplied exercise solutions and tests, plus your apps. |
 | [Chapter08](Chapter08/) | Libraries and sibling test projects. |
 | [Chapter09](Chapter09/) | MVC apps and sibling test projects. |
@@ -18,9 +18,9 @@ Keep all your course .NET projects in this repository, including examples and Ca
 | [ExtraPractice](ExtraPractice/) | Optional extra exercises. |
 | [PersonalProject](PersonalProject/) | Optional personal project. |
 
-Create projects in the appropriate folder using the course's start steps. For Chapters 2–7, follow the local exercise README: its setup commands start from the repository root. Open the whole exercise folder in VS Code so both the app and tests are visible.
+Chapters 1 and 2 include the CSharpBasics and CSharpMethods guided starters. Create independent exercise projects in the appropriate folder using the course's start steps. For Chapters 2–7, follow the local exercise README: its setup commands start from the repository root. Open the whole exercise folder in VS Code so both the app and tests are visible.
 
-For Campus Lending, use `CampusLending/` as the shared parent. The Chapter 1 console starter is already included at `CampusLending/CampusLending/CampusLending.csproj`; implement its TODOs using the course instructions. Its test and web projects go beside the inner app folder when introduced later. If you already created projects elsewhere, move them into the matching repository folder and preserve their relative references.
+For Campus Lending, use `CampusLending/` as the shared parent. The Chapter 3 equipment starter is already included at `CampusLending/CampusLending/CampusLending.csproj`; implement its TODOs using the course instructions. Its test and web projects go beside the inner app folder when introduced later. If you already created projects elsewhere, move them into the matching repository folder and preserve their relative references.
 
 ## Commit and Push
 

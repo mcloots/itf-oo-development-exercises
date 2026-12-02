@@ -2,6 +2,7 @@ namespace CampusLending;
 
 public static class Program
 {
+    // Public static method: the program starts here.
     public static void Main()
     {
         Equipment camera = new Equipment("CAM-001");
