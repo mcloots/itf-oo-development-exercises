@@ -20,7 +20,7 @@ Keep all your course .NET projects in this repository, including examples and Ca
 
 Create projects in the appropriate folder using the course's start steps. For Chapters 2–7, follow the local exercise README: its setup commands start from the repository root. Open the whole exercise folder in VS Code so both the app and tests are visible.
 
-For Campus Lending, use `CampusLending/` as the shared parent. The console project belongs at `CampusLending/CampusLending/CampusLending.csproj`; its test and web projects go beside the inner app folder. If you already created projects elsewhere, move them into the matching repository folder and preserve their relative references.
+For Campus Lending, use `CampusLending/` as the shared parent. The Chapter 1 console starter is already included at `CampusLending/CampusLending/CampusLending.csproj`; implement its TODOs using the course instructions. Its test and web projects go beside the inner app folder when introduced later. If you already created projects elsewhere, move them into the matching repository folder and preserve their relative references.
 
 ## Commit and Push
 
