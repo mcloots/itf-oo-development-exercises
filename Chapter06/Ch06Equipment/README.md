@@ -1,4 +1,4 @@
-# 2. Rental Equipment: Two Children
+# 2. Rental Equipment: Different Pricing Rules
 
 Follow the Chapter 6 assignment in the course.
 
@@ -39,7 +39,7 @@ public class Equipment
 public string Code { get; }
 public decimal DailyRate { get; protected set; }
 public Equipment(string code)
-public decimal GetRentalCost(int days)
+public virtual decimal GetRentalCost(int days)
 public virtual string GetDescription()
 ```
 
@@ -50,6 +50,7 @@ public class Camera : Equipment
 public int Megapixels { get; }
 public Camera(string code, int megapixels) : base(code)
 public bool CanPrintPoster()
+public override decimal GetRentalCost(int days)
 public override string GetDescription()
 ```
 
@@ -60,5 +61,19 @@ public class Projector : Equipment
 public int Lumens { get; }
 public Projector(string code, int lumens) : base(code)
 public bool IsSuitableForHall()
+public override decimal GetRentalCost(int days)
 public override string GetDescription()
 ```
+
+## Pricing Rules
+
+For positive days, ordinary equipment costs 5 EUR per day. A camera costs 12 EUR for the first day and 6 EUR for each additional day. A projector costs 20 EUR per day with a two-day minimum. Every type returns zero for nonpositive days. Override GetRentalCost in both children; tests call it through Equipment references as well.
+
+| Days | Equipment | Camera | Projector |
+| :--- | ---: | ---: | ---: |
+| 0 | 0 | 0 | 0 |
+| 1 | 5 | 12 | 40 |
+| 2 | 10 | 18 | 40 |
+| 3 | 15 | 24 | 60 |
+
+Keep the technical-specification and description rules from the course assignment.

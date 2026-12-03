@@ -6,15 +6,17 @@ namespace Ch06Equipment.Tests;
 public class ExerciseTests
 {
     [Theory]
-    [InlineData(-1)]
-    [InlineData(0)]
-    [InlineData(1)]
-    [InlineData(3)]
-    public void RentalCosts(int days)
+    [InlineData(-1, 0, 0, 0)]
+    [InlineData(0, 0, 0, 0)]
+    [InlineData(1, 5, 12, 40)]
+    [InlineData(2, 10, 18, 40)]
+    [InlineData(3, 15, 24, 60)]
+    [InlineData(4, 20, 30, 80)]
+    public void RentalCosts_DispatchesEachTariffThroughParent(int days, int ordinary, int camera, int projector)
     {
-        Assert.Equal(5m * Math.Max(0, days), new Equipment("E").GetRentalCost(days));
-        Assert.Equal(12m * Math.Max(0, days), new Camera("C", 24).GetRentalCost(days));
-        Assert.Equal(20m * Math.Max(0, days), new Projector("P", 3500).GetRentalCost(days));
+        Equipment[] equipment = { new Equipment("E"), new Camera("C", 24), new Projector("P", 3500) };
+        Assert.Equal(new[] { (decimal)ordinary, camera, projector }, equipment.Select(item => item.GetRentalCost(days)));
+        Assert.Equal(new[] { 5m, 12m, 20m }, equipment.Select(item => item.DailyRate));
     }
     [Theory]
     [InlineData(-1, false)]

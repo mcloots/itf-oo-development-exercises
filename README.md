@@ -67,7 +67,7 @@ Keep the supplied tests unchanged. Use each exercise README's run and test comma
 | 5 | [Ch05LoanQueries](Chapter05/Ch05LoanQueries/) | Tool Loans: Query Through an Association |
 | 5 | [Ch05QueryResults](Chapter05/Ch05QueryResults/) | Equipment Availability: A New List Is Not New Objects |
 | 6 | [Ch06Parcels](Chapter06/Ch06Parcels/) | Parcel Prices: One Shared Calculation |
-| 6 | [Ch06Equipment](Chapter06/Ch06Equipment/) | Rental Equipment: Two Children |
+| 6 | [Ch06Equipment](Chapter06/Ch06Equipment/) | Rental Equipment: Different Pricing Rules |
 | 6 | [Ch06StudioBookings](Chapter06/Ch06StudioBookings/) | Studio Bookings: Inheritance and Association |
 | 6 | [Ch06PrinterPlanning](Chapter06/Ch06PrinterPlanning/) | Printer Planning: Keep Your Functional Programming Skills |
 | 7 | [Ch07Account](Chapter07/Ch07Account/) | Bank Account: Refuse a Withdrawal |
